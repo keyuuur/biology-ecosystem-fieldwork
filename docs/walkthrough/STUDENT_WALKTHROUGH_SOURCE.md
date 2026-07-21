@@ -4,7 +4,7 @@
 
 This is the authoritative, student-safe content source for the ten-slide pre-play walkthrough. The existing local file `outputs/Ecosystem-Fieldwork-Student-Walkthrough.pptx` is a superseded draft because it reveals the mission answer on slide 6. Do not present, import, share, or publish that draft.
 
-The corrected private/local export is `outputs/Ecosystem-Fieldwork-Student-Walkthrough-Corrected.pptx`. It passed local rendering, overflow, readback, and slide/note leakage checks on July 20, 2026. It has not been imported to Google Drive, shared, or published.
+The corrected export is `outputs/Ecosystem-Fieldwork-Student-Walkthrough-Corrected.pptx`. It passed local rendering, overflow, readback, and slide/note leakage checks on July 20, 2026, and was intentionally versioned on the approved public Git branch on July 21. It has not been imported to Google Drive or given any new Drive sharing permissions.
 
 The walkthrough teaches the mission process and the source-to-consumer arrow convention. It must not provide the four mission-specific arrows, the five mission-specific role assignments, or answer-bearing observation text before students investigate the field site.
 
@@ -214,4 +214,4 @@ The teacher-only answer key remains in `TEACHER_GUIDE.md`.
 3. Run the presentation overflow checker.
 4. Inspect title wrapping, screenshot crops, contrast, speaker notes, and inherited placeholders.
 5. Extract slide and note text and run the pre-play leakage gate above.
-6. Keep the corrected PPTX private and local until Google Drive import is explicitly approved.
+6. Keep Google Drive import and any sharing change behind explicit approval; do not substitute the superseded draft for the tracked corrected PPTX.
