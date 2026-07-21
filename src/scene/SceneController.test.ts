@@ -2,11 +2,17 @@ import { describe, expect, it, vi } from 'vitest'
 import * as THREE from 'three'
 
 import { SceneController } from './SceneController'
+import {
+  buildHabitat,
+  disposeObjectResources,
+  type HabitatEvidenceTarget,
+} from './habitat'
 import type {
   AnimalAnimationKey,
   AnimalId,
   AnimalVignetteId,
   SceneEvent,
+  VignetteId,
   ZoneId,
 } from './types'
 
@@ -34,11 +40,14 @@ type SceneControllerHarness = {
   animals: Map<AnimalId, TestAnimal>
   activeVignettes: Map<AnimalId, TestActiveVignette>
   pendingVignettes: Map<AnimalId, AnimalVignetteId[]>
+  evidenceTargets: Map<VignetteId, HabitatEvidenceTarget>
   onEvent: (event: SceneEvent) => void
   reducedMotion: boolean
   disposed: boolean
   renderer: object
   goToZone: ReturnType<typeof vi.fn>
+  moveCamera: ReturnType<typeof vi.fn>
+  focusEvidence(vignetteId: string): void
   replayVignette(vignetteId: string): void
   updateVignettes(nowMs: number): void
   startNextQueuedVignette(animalId: AnimalId): void
@@ -70,11 +79,13 @@ function makeHarness(events: SceneEvent[]): SceneControllerHarness {
     animals: new Map<AnimalId, TestAnimal>(),
     activeVignettes: new Map<AnimalId, TestActiveVignette>(),
     pendingVignettes: new Map<AnimalId, AnimalVignetteId[]>(),
+    evidenceTargets: new Map<VignetteId, HabitatEvidenceTarget>(),
     onEvent: (event: SceneEvent) => events.push(event),
     reducedMotion: false,
     disposed: false,
     renderer: {},
     goToZone: vi.fn(),
+    moveCamera: vi.fn(),
   })
   return controller
 }
@@ -156,5 +167,24 @@ describe('SceneController evidence playback', () => {
       zoneId: 'forest-edge',
       source: 'model-placeholder',
     })
+  })
+
+  it('focuses a field-sign target without emitting an inspection event', () => {
+    const events: SceneEvent[] = []
+    const controller = makeHarness(events)
+    const scene = new THREE.Scene()
+    const habitat = buildHabitat(scene)
+    const target = habitat.selectableEvidenceTargets[0]
+    controller.evidenceTargets.set(target.vignetteId, target)
+
+    controller.focusEvidence('mouse-seed-signs')
+
+    expect(controller.moveCamera).toHaveBeenCalledOnce()
+    expect(events).toEqual([])
+    expect(
+      target.root.getObjectByName('mouse-sign-inspection-ring')?.scale.x,
+    ).toBeCloseTo(1.14)
+
+    disposeObjectResources(scene)
   })
 })

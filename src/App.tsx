@@ -41,6 +41,11 @@ type ReplayRequest = {
   sequence: number
 }
 
+type FieldSignFocusRequest = {
+  id: string
+  sequence: number
+}
+
 type SceneState = {
   ready: boolean
   progress: number
@@ -115,6 +120,10 @@ export function App() {
   const [sceneState, setSceneState] = useState<SceneState>(initialSceneState)
   const [sceneMessage, setSceneMessage] = useState('Loading the habitat and animal models…')
   const [replayRequest, setReplayRequest] = useState<ReplayRequest | null>(null)
+  const [fieldSignFocusRequest, setFieldSignFocusRequest] =
+    useState<FieldSignFocusRequest | null>(null)
+  const [focusedFieldSignVignetteId, setFocusedFieldSignVignetteId] =
+    useState<string | null>(null)
   const debugMode =
     typeof window !== 'undefined' &&
     new URLSearchParams(window.location.search).get('debug') === '1'
@@ -218,6 +227,8 @@ export function App() {
     clearInteractionNotice()
     setSceneState(initialSceneState)
     setSceneMessage('Loading the habitat and animal models…')
+    setFieldSignFocusRequest(null)
+    setFocusedFieldSignVignetteId(null)
   }
 
   const returnToBriefing = () => {
@@ -239,6 +250,8 @@ export function App() {
     clearInteractionNotice()
     setSceneState(initialSceneState)
     setSceneMessage('Loading the habitat and animal models…')
+    setFieldSignFocusRequest(null)
+    setFocusedFieldSignVignetteId(null)
   }
 
   const resumeMission = () => {
@@ -284,6 +297,9 @@ export function App() {
   const visitZone = (zoneId: string) => {
     dispatch({ type: 'visit-zone', zoneId })
     setJournalOpen(false)
+    if (zoneId !== activeZone.id) {
+      setFocusedFieldSignVignetteId(null)
+    }
     const zone = FIRST_MISSION.zones.find((item) => item.id === zoneId)
     const behavior = FIRST_MISSION.evidence.find(
       (item) => item.zoneId === zoneId && item.kind === 'behavior',
@@ -327,6 +343,9 @@ export function App() {
       return
     }
     if (event.type === 'evidence-inspected') {
+      if (event.source === 'field-sign') {
+        setFocusedFieldSignVignetteId(event.vignetteId)
+      }
       dispatch({ type: 'inspect-vignette', vignetteId: event.vignetteId })
       const evidence = FIRST_MISSION.evidence.find(
         (item) => item.vignetteId === event.vignetteId,
@@ -354,6 +373,15 @@ export function App() {
       ...current,
       ready: true,
       fatalReason: event.message,
+    }))
+    setSceneMessage('The accessible field view is active.')
+  }
+
+  const activateAccessibleFieldView = () => {
+    setSceneState((current) => ({
+      ...current,
+      ready: true,
+      fatalReason: 'you selected the accessible field view',
     }))
     setSceneMessage('The accessible field view is active.')
   }
@@ -527,6 +555,7 @@ export function App() {
                 <LazyHabitatScene
                   activeZoneId={activeZone.id}
                   replayRequest={replayRequest}
+                  fieldSignFocusRequest={fieldSignFocusRequest}
                   onEvent={handleSceneEvent}
                 />
               </Suspense>
@@ -537,6 +566,13 @@ export function App() {
                   <p className="eyebrow">Preparing field site</p>
                   <p>Loading animal models… {sceneState.progress}%</p>
                   <progress value={sceneState.progress} max="100">{sceneState.progress}%</progress>
+                  <button
+                    className="secondary-button"
+                    type="button"
+                    onClick={activateAccessibleFieldView}
+                  >
+                    Use accessible field view
+                  </button>
                 </div>
               </div>
             )}
@@ -566,16 +602,39 @@ export function App() {
                 className="field-sign-inspect-button"
                 type="button"
                 onClick={() => {
+                  const alreadyInspected = state.inspectedVignetteIds.includes(
+                    activeFieldSign.vignetteId,
+                  )
+                  if (
+                    focusedFieldSignVignetteId !== activeFieldSign.vignetteId ||
+                    alreadyInspected
+                  ) {
+                    setFieldSignFocusRequest((current) => ({
+                      id: activeFieldSign.vignetteId,
+                      sequence: (current?.sequence ?? 0) + 1,
+                    }))
+                    setFocusedFieldSignVignetteId(activeFieldSign.vignetteId)
+                    setSceneMessage(
+                      alreadyInspected
+                        ? 'The field-sign area is highlighted again for review.'
+                        : 'The field-sign area is highlighted. Examine it before recording.',
+                    )
+                    return
+                  }
                   dispatch({
                     type: 'inspect-vignette',
                     vignetteId: activeFieldSign.vignetteId,
                   })
                   setSceneMessage(
-                    `Evidence inspected: ${activeFieldSign.fallbackText} Open the journal to record the raw clues.`,
+                    'Field signs examined. Open the journal to record the raw clues.',
                   )
                 }}
               >
-                Inspect highlighted field signs
+                {state.inspectedVignetteIds.includes(activeFieldSign.vignetteId)
+                  ? 'Review highlighted field signs'
+                  : focusedFieldSignVignetteId === activeFieldSign.vignetteId
+                    ? 'Examine highlighted field signs'
+                    : 'Locate field signs'}
               </button>
             )}
           </div>

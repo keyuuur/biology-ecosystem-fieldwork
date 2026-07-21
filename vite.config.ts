@@ -6,7 +6,9 @@ export default defineConfig({
   plugins: [react()],
   build: {
     // Three.js is intentionally isolated behind the post-briefing lazy boundary.
-    chunkSizeWarningLimit: 700,
+    // The current habitat chunk is ~640 kB raw; warn on material growth while
+    // physical-iPad performance measurements remain an open release gate.
+    chunkSizeWarningLimit: 650,
   },
   test: {
     environment: 'jsdom',

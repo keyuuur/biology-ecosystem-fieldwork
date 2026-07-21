@@ -15,6 +15,8 @@ import {
   createAnimalPlaceholder,
   disposeObjectResources,
   getHabitatEvidenceTarget,
+  setHabitatEvidenceFocus,
+  type HabitatEvidenceTarget,
 } from './habitat'
 import type {
   AnimalAnimationKey,
@@ -63,6 +65,52 @@ const MAX_PIXEL_RATIO = 1.75
 const LANDSCAPE_CAMERA_FOV = 42
 const PORTRAIT_CAMERA_FOV = 52
 
+export type SceneControllerDiagnostics = {
+  constructedControllers: number
+  disposedControllers: number
+  activeControllers: number
+  activeRenderLoops: number
+  activeCanvases: number
+  activeWebglContexts: number
+  activePointerListeners: number
+  activeResizeListeners: number
+  activeOrientationListeners: number
+  activeMotionPreferenceListeners: number
+  activeResizeObservers: number
+}
+
+const sceneDiagnostics: SceneControllerDiagnostics = {
+  constructedControllers: 0,
+  disposedControllers: 0,
+  activeControllers: 0,
+  activeRenderLoops: 0,
+  activeCanvases: 0,
+  activeWebglContexts: 0,
+  activePointerListeners: 0,
+  activeResizeListeners: 0,
+  activeOrientationListeners: 0,
+  activeMotionPreferenceListeners: 0,
+  activeResizeObservers: 0,
+}
+
+export function getSceneControllerDiagnostics(): SceneControllerDiagnostics {
+  return { ...sceneDiagnostics }
+}
+
+function publishSceneDiagnostics(): void {
+  if (
+    typeof window === 'undefined' ||
+    new URLSearchParams(window.location.search).get('debug') !== '1'
+  ) {
+    return
+  }
+  const diagnosticWindow = window as Window & {
+    __ecosystemFieldworkSceneDiagnostics?: SceneControllerDiagnostics
+  }
+  diagnosticWindow.__ecosystemFieldworkSceneDiagnostics =
+    getSceneControllerDiagnostics()
+}
+
 function errorMessage(error: unknown): string {
   return error instanceof Error ? error.message : 'Unknown scene error.'
 }
@@ -99,6 +147,7 @@ export class SceneController {
   private readonly cameraTarget = new THREE.Vector3()
   private readonly animals = new Map<AnimalId, AnimalRecord>()
   private readonly selectableRoots = new Set<THREE.Object3D>()
+  private readonly evidenceTargets = new Map<VignetteId, HabitatEvidenceTarget>()
   private readonly activeVignettes = new Map<AnimalId, ActiveVignette>()
   private readonly pendingVignettes = new Map<
     AnimalId,
@@ -116,6 +165,14 @@ export class SceneController {
   private loadedAssets = 0
   private reducedMotion: boolean
   private disposed = false
+  private diagnosticsRegistered = false
+  private canvasRegistered = false
+  private webglContextRegistered = false
+  private pointerListenerRegistered = false
+  private resizeListenerRegistered = false
+  private orientationListenerRegistered = false
+  private motionPreferenceListenerRegistered = false
+  private resizeObserverRegistered = false
 
   constructor(options: SceneControllerOptions) {
     this.container = options.container
@@ -124,6 +181,12 @@ export class SceneController {
 
     try {
       this.initialize(options.reducedMotion)
+      if (!this.disposed) {
+        this.diagnosticsRegistered = true
+        sceneDiagnostics.constructedControllers += 1
+        sceneDiagnostics.activeControllers += 1
+        publishSceneDiagnostics()
+      }
     } catch (error) {
       this.emit({ type: 'fatal-error', message: errorMessage(error) })
       this.dispose()
@@ -154,6 +217,25 @@ export class SceneController {
     const cameraPosition = position
       .clone()
       .add(new THREE.Vector3(0, 2.8, 6.2))
+    this.moveCamera(cameraPosition, target)
+  }
+
+  focusEvidence(vignetteId: string): void {
+    const evidenceTarget = this.evidenceTargets.get(vignetteId as VignetteId)
+    if (!evidenceTarget || this.disposed || !this.renderer) {
+      return
+    }
+
+    this.evidenceTargets.forEach((target) => {
+      setHabitatEvidenceFocus(target, target === evidenceTarget)
+    })
+    evidenceTarget.root.updateWorldMatrix(true, false)
+    const target = new THREE.Vector3()
+    evidenceTarget.root.getWorldPosition(target)
+    target.y += 0.28
+    const cameraPosition = target
+      .clone()
+      .add(new THREE.Vector3(0, 2.7, 4.8))
     this.moveCamera(cameraPosition, target)
   }
 
@@ -229,17 +311,67 @@ export class SceneController {
     if (this.animationFrameId !== null) {
       cancelAnimationFrame(this.animationFrameId)
       this.animationFrameId = null
+      sceneDiagnostics.activeRenderLoops = Math.max(
+        0,
+        sceneDiagnostics.activeRenderLoops - 1,
+      )
     }
 
-    window.removeEventListener('resize', this.handleResize)
-    window.removeEventListener('orientationchange', this.handleResize)
-    this.renderer?.domElement.removeEventListener('pointerup', this.handlePointerUp)
-    this.resizeObserver?.disconnect()
+    if (this.diagnosticsRegistered) {
+      this.diagnosticsRegistered = false
+      sceneDiagnostics.disposedControllers += 1
+      sceneDiagnostics.activeControllers = Math.max(
+        0,
+        sceneDiagnostics.activeControllers - 1,
+      )
+    }
+    if (this.resizeListenerRegistered) {
+      window.removeEventListener('resize', this.handleResize)
+      this.resizeListenerRegistered = false
+      sceneDiagnostics.activeResizeListeners = Math.max(
+        0,
+        sceneDiagnostics.activeResizeListeners - 1,
+      )
+    }
+    if (this.orientationListenerRegistered) {
+      window.removeEventListener('orientationchange', this.handleResize)
+      this.orientationListenerRegistered = false
+      sceneDiagnostics.activeOrientationListeners = Math.max(
+        0,
+        sceneDiagnostics.activeOrientationListeners - 1,
+      )
+    }
+    if (this.pointerListenerRegistered) {
+      this.renderer?.domElement.removeEventListener(
+        'pointerup',
+        this.handlePointerUp,
+      )
+      this.pointerListenerRegistered = false
+      sceneDiagnostics.activePointerListeners = Math.max(
+        0,
+        sceneDiagnostics.activePointerListeners - 1,
+      )
+    }
+    if (this.resizeObserverRegistered) {
+      this.resizeObserver?.disconnect()
+      this.resizeObserverRegistered = false
+      sceneDiagnostics.activeResizeObservers = Math.max(
+        0,
+        sceneDiagnostics.activeResizeObservers - 1,
+      )
+    }
     this.resizeObserver = null
-    this.motionPreference?.removeEventListener(
-      'change',
-      this.handleMotionPreference,
-    )
+    if (this.motionPreferenceListenerRegistered) {
+      this.motionPreference?.removeEventListener(
+        'change',
+        this.handleMotionPreference,
+      )
+      this.motionPreferenceListenerRegistered = false
+      sceneDiagnostics.activeMotionPreferenceListeners = Math.max(
+        0,
+        sceneDiagnostics.activeMotionPreferenceListeners - 1,
+      )
+    }
     this.motionPreference = null
 
     this.activeVignettes.clear()
@@ -253,6 +385,7 @@ export class SceneController {
     })
     this.animals.clear()
     this.selectableRoots.clear()
+    this.evidenceTargets.clear()
 
     disposeObjectResources(this.scene)
     this.scene.clear()
@@ -263,8 +396,23 @@ export class SceneController {
       this.renderer.dispose()
       this.renderer.forceContextLoss()
       canvas.remove()
+      if (this.canvasRegistered) {
+        this.canvasRegistered = false
+        sceneDiagnostics.activeCanvases = Math.max(
+          0,
+          sceneDiagnostics.activeCanvases - 1,
+        )
+      }
+      if (this.webglContextRegistered) {
+        this.webglContextRegistered = false
+        sceneDiagnostics.activeWebglContexts = Math.max(
+          0,
+          sceneDiagnostics.activeWebglContexts - 1,
+        )
+      }
       this.renderer = null
     }
+    publishSceneDiagnostics()
   }
 
   private initialize(reducedMotionOverride: boolean | undefined): void {
@@ -273,6 +421,8 @@ export class SceneController {
       alpha: false,
       powerPreference: 'high-performance',
     })
+    this.webglContextRegistered = true
+    sceneDiagnostics.activeWebglContexts += 1
     this.renderer.outputColorSpace = THREE.SRGBColorSpace
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping
     this.renderer.toneMappingExposure = 1
@@ -289,11 +439,16 @@ export class SceneController {
       'Interactive view of the meadow, forest edge, and water edge habitat.',
     )
     canvas.addEventListener('pointerup', this.handlePointerUp)
+    this.pointerListenerRegistered = true
+    sceneDiagnostics.activePointerListeners += 1
     this.container.append(canvas)
+    this.canvasRegistered = true
+    sceneDiagnostics.activeCanvases += 1
 
     const habitat = buildHabitat(this.scene)
-    habitat.selectableEvidenceTargets.forEach(({ root }) => {
-      this.selectableRoots.add(root)
+    habitat.selectableEvidenceTargets.forEach((target) => {
+      this.selectableRoots.add(target.root)
+      this.evidenceTargets.set(target.vignetteId, target)
     })
     const initialZone = getZoneConfig('meadow')
     if (!initialZone) {
@@ -312,15 +467,23 @@ export class SceneController {
         'change',
         this.handleMotionPreference,
       )
+      this.motionPreferenceListenerRegistered = true
+      sceneDiagnostics.activeMotionPreferenceListeners += 1
     }
 
     window.addEventListener('resize', this.handleResize, { passive: true })
+    this.resizeListenerRegistered = true
+    sceneDiagnostics.activeResizeListeners += 1
     window.addEventListener('orientationchange', this.handleResize, {
       passive: true,
     })
+    this.orientationListenerRegistered = true
+    sceneDiagnostics.activeOrientationListeners += 1
     if ('ResizeObserver' in window) {
       this.resizeObserver = new ResizeObserver(this.handleResize)
       this.resizeObserver.observe(this.container)
+      this.resizeObserverRegistered = true
+      sceneDiagnostics.activeResizeObservers += 1
     }
     this.handleResize()
     this.startRenderLoop()
@@ -652,6 +815,10 @@ export class SceneController {
 
   private startRenderLoop(): void {
     this.lastFrameTimeMs = null
+    if (this.animationFrameId === null) {
+      sceneDiagnostics.activeRenderLoops += 1
+      publishSceneDiagnostics()
+    }
     this.animationFrameId = requestAnimationFrame(this.renderFrame)
   }
 
@@ -710,6 +877,9 @@ export class SceneController {
       intersections[0]?.object ?? null,
     )
     if (evidenceTarget) {
+      this.evidenceTargets.forEach((target) => {
+        setHabitatEvidenceFocus(target, target === evidenceTarget)
+      })
       this.emitEvidenceInspection(
         evidenceTarget.vignetteId,
         evidenceTarget.zoneId,

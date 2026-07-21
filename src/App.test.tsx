@@ -1,6 +1,6 @@
-import { render, screen, waitFor, within } from '@testing-library/react'
+import { cleanup, render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { App } from './App'
 
@@ -29,6 +29,10 @@ describe('Ecosystem Fieldwork app', () => {
     window.localStorage.clear()
   })
 
+  afterEach(() => {
+    cleanup()
+  })
+
   it('completes the anonymous evidence-to-CER mission through accessible controls', async () => {
     const user = userEvent.setup()
     render(<App />)
@@ -36,7 +40,10 @@ describe('Ecosystem Fieldwork app', () => {
     expect(screen.getByRole('heading', { name: 'Trace Energy Through the Field Site' })).toBeInTheDocument()
     expect(screen.queryByLabelText(/student name/i)).not.toBeInTheDocument()
 
-    await user.click(screen.getByRole('button', { name: 'Begin fieldwork' }))
+    const beginButton = screen.queryByRole('button', { name: 'Begin fieldwork' })
+    await user.click(
+      beginButton ?? screen.getByRole('button', { name: 'Start over' }),
+    )
     expect(await screen.findByRole('button', { name: /Open field journal/ })).toBeInTheDocument()
 
     await user.click(screen.getByRole('button', { name: /Open field journal/ }))
@@ -61,12 +68,27 @@ describe('Ecosystem Fieldwork app', () => {
     await user.click(screen.getByRole('button', { name: /Open field journal/ }))
     await user.click(screen.getByRole('button', { name: 'Inspect signs' }))
     const fieldSignControl = screen.getByRole('button', {
-      name: 'Inspect highlighted field signs',
+      name: 'Locate field signs',
     })
     await waitFor(() => expect(fieldSignControl).toHaveFocus())
     await user.keyboard('{Enter}')
     expect(
-      screen.getByText(/Small tracks end at a burrow beside plant seeds with tooth marks/i),
+      screen.getByText(/The field-sign area is highlighted. Examine it before recording/i),
+    ).toBeInTheDocument()
+    expect(
+      screen.queryByText(/Small tracks end at a burrow beside plant seeds with tooth marks/i),
+    ).not.toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: /Open field journal/ }))
+    expect(screen.getAllByText('Evidence choices are hidden.')).toHaveLength(2)
+    expect(
+      screen.queryByLabelText('Small tracks ending at a burrow'),
+    ).not.toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'Close field journal' }))
+    await user.click(screen.getByRole('button', {
+      name: 'Examine highlighted field signs',
+    }))
+    expect(
+      screen.getByText(/Field signs examined. Open the journal to record the raw clues/i),
     ).toBeInTheDocument()
     await user.click(screen.getByRole('button', { name: 'Inspect scene fox' }))
     await user.click(screen.getByRole('button', { name: /Open field journal/ }))
@@ -129,4 +151,49 @@ describe('Ecosystem Fieldwork app', () => {
     expect(within(evidenceSummary as HTMLElement).getByText('4')).toBeInTheDocument()
     expect(screen.queryByText(/student name/i)).not.toBeInTheDocument()
   }, 40_000)
+
+  it('unlocks field-sign choices after a direct scene inspection without exposing fallback answers', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+
+    const beginButton = screen.queryByRole('button', { name: 'Begin fieldwork' })
+    await user.click(
+      beginButton ?? screen.getByRole('button', { name: 'Start over' }),
+    )
+    await user.click(screen.getByRole('button', { name: /Forest-Edge/ }))
+    await user.click(screen.getByRole('button', { name: 'Inspect scene mouse signs' }))
+
+    expect(
+      screen.queryByText(/Small tracks end at a burrow beside plant seeds with tooth marks/i),
+    ).not.toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: /Open field journal/ }))
+    expect(
+      screen.getByLabelText('Small tracks ending at a burrow'),
+    ).toBeInTheDocument()
+    expect(screen.getByLabelText('Plant seeds with tooth marks')).toBeInTheDocument()
+  })
+
+  it('lets a student choose the accessible field view without waiting for a scene failure', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+
+    const beginButton = screen.queryByRole('button', { name: 'Begin fieldwork' })
+    await user.click(
+      beginButton ?? screen.getByRole('button', { name: 'Start over' }),
+    )
+    await user.click(
+      screen.getByRole('button', { name: 'Use accessible field view' }),
+    )
+
+    expect(
+      screen.getByRole('heading', { name: 'Meadow Station' }),
+    ).toBeInTheDocument()
+    expect(
+      screen.getByText(/you selected the accessible field view/i),
+    ).toBeInTheDocument()
+    expect(screen.queryByTestId('mock-habitat-scene')).not.toBeInTheDocument()
+
+    await user.click(screen.getByRole('button', { name: 'Inspect evidence' }))
+    expect(screen.getByLabelText('Head lowered; chewing')).toBeInTheDocument()
+  })
 })

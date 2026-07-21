@@ -13,6 +13,26 @@ export type HabitatBuildResult = {
   selectableEvidenceTargets: readonly HabitatEvidenceTarget[]
 }
 
+export function setHabitatEvidenceFocus(
+  target: HabitatEvidenceTarget,
+  focused: boolean,
+): void {
+  const ring = target.root.getObjectByName('mouse-sign-inspection-ring')
+  if (!(ring instanceof THREE.Mesh)) {
+    return
+  }
+
+  ring.scale.setScalar(focused ? 1.14 : 1)
+  const materials = Array.isArray(ring.material)
+    ? ring.material
+    : [ring.material]
+  materials.forEach((material) => {
+    if (material instanceof THREE.MeshBasicMaterial) {
+      material.opacity = focused ? 0.95 : 0.62
+    }
+  })
+}
+
 export function getHabitatEvidenceTarget(
   object: THREE.Object3D | null,
 ): HabitatEvidenceTarget | undefined {

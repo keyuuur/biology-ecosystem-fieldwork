@@ -25,6 +25,10 @@ The first mission is a compressed Temperate Meadow Field Site with meadow, fores
 - Student drafts and results use schema version 2. Safe schema-v1 fields may migrate, while evidence/evaluation fields that cannot satisfy the new evidence-first contract reset with a one-time notice.
 - The raw anonymous result object is visible only with `?debug=1`.
 - The optional, non-scored 10% energy-transfer check is visible only with `?exit=1` and never changes mission completion or revision count.
+- Pre-play student materials may teach the interaction sequence and the source-to-consumer arrow convention, but they may not reveal mission-specific relationships or role assignments.
+- Normal WebGL field-sign work follows `locate -> inspect -> record`. Locating focuses the camera and highlight without unlocking the journal; inspection is a separate student action.
+- Complete descriptive evidence text is reserved for the explicit accessible field view. It is not displayed by the normal WebGL locate control.
+- Accepted E2E completion evidence must hard-fail on a missing canonical result, include machine-readable mission assertions, and identify the exact branch, commit, and dirty/clean state.
 
 ## Non-Negotiable Constraints and Safety Boundaries
 
@@ -33,6 +37,7 @@ The first mission is a compressed Temperate Meadow Field Site with meadow, fores
 - Do not add combat, attack, hit, or death behavior. Animal playback is limited to `Idle`, `Walk`, and `Eating`.
 - Keep touch targets large, avoid hover-only actions, preserve keyboard access, and support reduced motion.
 - Keep the accessible evidence workflow available when WebGL or model loading fails.
+- Let students choose the accessible field view while the 3D scene is loading; they do not have to wait for a fatal WebGL error.
 - Do not claim formal standards-code alignment; the reviewed curriculum materials did not contain a standards-code source.
 - Do not commit, push, deploy, publish, or add student-data collection without fresh, explicit approval.
 - Preserve `CODEX_START.md` as a local planning prompt unless publication is separately approved.

@@ -5,6 +5,7 @@ import {
   buildHabitat,
   disposeObjectResources,
   getHabitatEvidenceTarget,
+  setHabitatEvidenceFocus,
 } from './habitat'
 
 describe('habitat evidence targets', () => {
@@ -36,6 +37,28 @@ describe('habitat evidence targets', () => {
       vignetteId: 'mouse-seed-signs',
       zoneId: 'forest-edge',
     })
+
+    disposeObjectResources(scene)
+  })
+
+  it('visually emphasizes a focused evidence target without changing its metadata', () => {
+    const scene = new THREE.Scene()
+    const habitat = buildHabitat(scene)
+    const target = habitat.selectableEvidenceTargets[0]
+    const ring = target.root.getObjectByName('mouse-sign-inspection-ring')
+
+    expect(ring).toBeInstanceOf(THREE.Mesh)
+    setHabitatEvidenceFocus(target, true)
+    expect(ring?.scale.x).toBeCloseTo(1.14)
+    expect((ring as THREE.Mesh).material).toMatchObject({ opacity: 0.95 })
+    expect(getHabitatEvidenceTarget(ring ?? null)).toMatchObject({
+      vignetteId: 'mouse-seed-signs',
+      zoneId: 'forest-edge',
+    })
+
+    setHabitatEvidenceFocus(target, false)
+    expect(ring?.scale.x).toBe(1)
+    expect((ring as THREE.Mesh).material).toMatchObject({ opacity: 0.62 })
 
     disposeObjectResources(scene)
   })

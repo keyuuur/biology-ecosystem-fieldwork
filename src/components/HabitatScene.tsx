@@ -1,17 +1,30 @@
 import { useEffect, useRef } from 'react'
 
 import { createSceneController, type SceneController } from '../scene/SceneController'
-import type { SceneEvent } from '../scene/types'
+import type { SceneControllerOptions, SceneEvent } from '../scene/types'
 
-interface HabitatSceneProps {
+type SceneControllerHandle = Pick<
+  SceneController,
+  'dispose' | 'focusEvidence' | 'goToZone' | 'replayVignette'
+>
+
+export interface HabitatSceneProps {
   activeZoneId: string
   replayRequest: { id: string; sequence: number } | null
+  fieldSignFocusRequest: { id: string; sequence: number } | null
   onEvent: (event: SceneEvent) => void
+  controllerFactory?: (options: SceneControllerOptions) => SceneControllerHandle
 }
 
-export function HabitatScene({ activeZoneId, replayRequest, onEvent }: HabitatSceneProps) {
+export function HabitatScene({
+  activeZoneId,
+  replayRequest,
+  fieldSignFocusRequest,
+  onEvent,
+  controllerFactory = createSceneController,
+}: HabitatSceneProps) {
   const containerRef = useRef<HTMLDivElement>(null)
-  const controllerRef = useRef<SceneController | null>(null)
+  const controllerRef = useRef<SceneControllerHandle | null>(null)
   const eventHandlerRef = useRef(onEvent)
 
   useEffect(() => {
@@ -24,7 +37,7 @@ export function HabitatScene({ activeZoneId, replayRequest, onEvent }: HabitatSc
       return
     }
 
-    const controller = createSceneController({
+    const controller = controllerFactory({
       container,
       onEvent: (event) => eventHandlerRef.current(event),
     })
@@ -34,7 +47,7 @@ export function HabitatScene({ activeZoneId, replayRequest, onEvent }: HabitatSc
       controllerRef.current = null
       controller.dispose()
     }
-  }, [])
+  }, [controllerFactory])
 
   useEffect(() => {
     controllerRef.current?.goToZone(activeZoneId)
@@ -45,6 +58,12 @@ export function HabitatScene({ activeZoneId, replayRequest, onEvent }: HabitatSc
       controllerRef.current?.replayVignette(replayRequest.id)
     }
   }, [replayRequest])
+
+  useEffect(() => {
+    if (fieldSignFocusRequest) {
+      controllerRef.current?.focusEvidence(fieldSignFocusRequest.id)
+    }
+  }, [fieldSignFocusRequest])
 
   return <div className="scene-canvas-host" ref={containerRef} data-testid="scene-host" />
 }

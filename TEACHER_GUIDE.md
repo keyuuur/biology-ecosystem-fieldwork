@@ -2,7 +2,7 @@
 
 ## Classroom purpose
 
-This first version is a low-stakes, 10-to-15-minute formative practice mission. Students gather evidence before they build a model or write an explanation. There is no grade, point total, timer, leaderboard, login, or student-identifying information.
+This first version is a low-stakes formative practice mission that targets 10 to 15 minutes. Treat that duration as provisional until a supervised physical-iPad student pilot records first-attempt timing. Students gather evidence before they build a model or write an explanation. There is no grade, point total, timer, leaderboard, login, or student-identifying information.
 
 Suggested setup:
 
@@ -10,6 +10,8 @@ Suggested setup:
 2. Tell students that every food-web arrow means “energy moves from the food/source to the consumer.”
 3. Let students inspect each scene, record raw evidence, and revise from the built-in feedback.
 4. Debrief one pathway as a class after students prepare an evidence trail for teacher review.
+
+If using a pre-play presentation, use only `Ecosystem-Fieldwork-Student-Walkthrough-Corrected.pptx` or a verified native Slides import made from it. The earlier walkthrough draft reveals mission answers and is not approved for students. Keep this guide and its answer key teacher-only.
 
 ## Answer key
 
@@ -39,7 +41,7 @@ Sunlight is the ultimate energy source for the modeled food web. Photosynthesis 
 - Forest edge: fox feeding near the mouse-burrow evidence
 - Water edge: wolf feeding near non-graphic deer field signs
 
-Students must inspect each matching scene behavior or field-sign hotspot before its journal evidence can be recorded. Journal choices describe raw observations rather than displaying the completed food-web inference.
+Students must inspect each matching scene behavior or field-sign hotspot before its journal evidence can be recorded. In the normal 3D view, **Locate field signs** only focuses and highlights the clue area. The student must then examine the highlighted area—using the explicit control or the 3D hotspot—before the journal unlocks. Journal choices describe raw observations rather than displaying the completed food-web inference.
 
 The game uses only idle, walking, and eating animation. It never shows or rewards attacks or death.
 
@@ -65,6 +67,28 @@ Add `?exit=1` to the class link to show a non-scored exit check after the core f
 - No name, period, email, account, or score is requested.
 - No response is sent to Google Sheets or another service.
 - The raw result object appears only when the URL contains `?debug=1`.
+
+On a shared device, have students show the field report before selecting **Start over**:
+
+1. The student finishes the report.
+2. The student shows the field report to the teacher.
+3. The teacher acknowledges the review.
+4. The student selects **Start over** and confirms the reset.
+5. The next student confirms that the clean briefing shows **Begin fieldwork**, not **Resume saved fieldwork**.
+
+## Timed pilot and classroom launch
+
+For a small supervised pilot, record anonymous timing only: briefing to first observation, observation-stage duration, food-web duration, CER duration, revision duration, total duration, and whether teacher help was needed. Do not record student names. Keep the 10-to-15-minute claim only if first-attempt evidence supports it; otherwise simplify the activity or revise the stated duration.
+
+For a QR or school-Wi-Fi launch:
+
+- Open the exact class URL in Safari before students arrive and confirm there is no login wall.
+- Test the QR code on the school-managed iPad and the same school network students will use.
+- If the habitat loads slowly, students may select **Use accessible field view** immediately; every required evidence step remains available there.
+- If one animal model fails, use its labeled placeholder and continue rather than refreshing repeatedly.
+- If the entire page fails to load, check the class URL and network access before asking students to restart.
+
+The accessible field view intentionally includes full descriptive evidence text because it replaces unavailable visuals. In the normal 3D view, that full text must not appear before inspection.
 
 ## Manual classroom test checklist
 
