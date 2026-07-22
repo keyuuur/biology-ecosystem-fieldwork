@@ -13,6 +13,8 @@ Suggested setup:
 
 If using a pre-play presentation, use only `Ecosystem-Fieldwork-Student-Walkthrough-Corrected.pptx` or a verified native Slides import made from it. The earlier walkthrough draft reveals mission answers and is not approved for students. Keep this guide and its answer key teacher-only.
 
+Before distributing the walkthrough, use `docs/qa/ANSWER_NAIVE_WALKTHROUGH_CHECK.md` with someone who has not played the game or seen this answer key. The walkthrough is ready only if that reviewer understands the arrow convention without reconstructing the mission answers and recognizes that the cover combines observations from different stations and times.
+
 ## Answer key
 
 Required energy-transfer arrows:
@@ -79,6 +81,8 @@ On a shared device, have students show the field report before selecting **Start
 ## Timed pilot and classroom launch
 
 For a small supervised pilot, record anonymous timing only: briefing to first observation, observation-stage duration, food-web duration, CER duration, revision duration, total duration, and whether teacher help was needed. Do not record student names. Keep the 10-to-15-minute claim only if first-attempt evidence supports it; otherwise simplify the activity or revise the stated duration.
+
+Use `docs/qa/CLASSROOM_PILOT_RECORD_TEMPLATE.md` to capture the exact release URL and commit, physical iPad/Safari matrix, representative school-Wi-Fi measurements, shared-device reset, and anonymous 6-to-10-participant timing in one bounded record.
 
 For a QR or school-Wi-Fi launch:
 

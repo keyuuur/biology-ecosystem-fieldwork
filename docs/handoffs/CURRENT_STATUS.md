@@ -2,19 +2,20 @@
 
 ## Last updated and scope
 
-Updated July 21, 2026 for the clean, published readiness-remediation release candidate. This checkpoint covers the corrected learning interaction, answer-safe walkthrough, automated checks, clean commit-bound desktop Chrome evidence, failure paths, privacy observations, and classroom documentation. It does not claim a Vercel preview or production deployment, native Google Slides delivery, physical iPad acceptance, school-network acceptance, or student timing validation.
+Updated July 21, 2026 for the clean, published readiness-remediation release candidate and the approved external-delivery attempts. This checkpoint covers the corrected learning interaction, answer-safe walkthrough, automated checks, clean commit-bound desktop Chrome evidence, failure paths, privacy observations, classroom documentation, and the failed-safe Vercel/Drive gate outcomes. It does not claim a Vercel preview or production deployment, native Google Slides delivery, physical iPad acceptance, school-network acceptance, or student timing validation.
 
 ## Live Git and artifact posture
 
 - Project root: `C:\Users\Keyur\Desktop\Claude Code YEET\Teacher Coding Projects\Biology Games\Ecosystem Fieldwork LOCAL`
 - Branch: `codex/ecosystem-fieldwork-readiness-fixes`
 - Runtime and corrected-walkthrough commit: `0609663269704cf3f05cdc0d75c907bb0a234604`
+- Published clean-evidence documentation checkpoint before the external attempts: `79815e5b615a36996c9dd7eaac6db549dd835f5b`.
 - Branch upstream: `origin/codex/ecosystem-fieldwork-readiness-fixes`.
 - Remote: `origin` is `https://github.com/keyuuur/biology-ecosystem-fieldwork.git`.
 - Commit `0609663` contains the complete runtime remediation, tests, tracked QA/walkthrough authorities, and deliberately versioned corrected PPTX. All clean browser runs below record that exact full SHA and an empty working-tree status.
 - The original `outputs/Ecosystem-Fieldwork-Student-Walkthrough.pptx` and cover remain preserved as locally excluded, quarantined drafts. They were not committed or pushed and must not be shown, imported, or published.
-- The corrected deliverable `outputs/Ecosystem-Fieldwork-Student-Walkthrough-Corrected.pptx` is tracked on the approved branch. Google Drive import and any sharing change still require separate approval.
-- No pull request, Vercel deployment, Google Drive write, sharing change, or production publication was performed.
+- The corrected deliverable `outputs/Ecosystem-Fieldwork-Student-Walkthrough-Corrected.pptx` is tracked on the approved branch. Import approval was granted, but the connector rejected the single import attempt before creating a file. Sharing did not change.
+- No pull request, accepted Vercel deployment, Drive file, sharing change, or production publication exists. An empty Vercel project remains after every Production-classified attempt was removed and its temporary Git connection was disconnected.
 
 ## Current readiness state
 
@@ -27,6 +28,8 @@ The project is a **Clean Local Release Candidate — not Ready for Classroom**.
 - Phase 4: debug-only scene lifecycle counters, a Strict Mode component test, an immediate manual accessible-view option, performance measurements, and browser privacy observations are in place.
 - Phase 5: classroom, shared-device, deck-use, timing, fallback, and handoff documentation is current.
 - Phase 6: lint, 58 tests, production build, diff validation, screenshot review, failure paths, recovery, touch/keyboard parity, animation-name checks, deck checks, real Strict Mode diagnostics, performance diagnostics, and the clean commit-bound browser matrix pass. Independent answer-naive deck interpretation remains open.
+- Phase 7: Preview approval was granted, but Vercel classified every first-deployment path—including its Preview-labeled dashboard action—as Production. Each was removed, Git was disconnected, and final checks found zero deployments and a `404` stable hostname.
+- Phase 8: native Slides import approval was granted, but the one allowed import returned `403 ACCESS_TOKEN_SCOPE_INSUFFICIENT`; searches confirm that no matching native deck was created.
 
 ## Verified local evidence
 
@@ -77,7 +80,16 @@ Evidence directory: `output/playwright/ecosystem-fieldwork-resilience-clean-0609
 - Slide 1 now labels the cover as a composite overview across different stations and times.
 - Slide 5 uses the current highlighted-but-locked field-sign screenshot.
 - Slide 6 uses an empty mission workspace plus the unrelated example `grass -> grasshopper`; it no longer displays the mission answer key.
-- The corrected PPTX was intentionally committed and pushed after approval. Google Drive import and native Slides readback were not attempted because they remain separate external write gates.
+- The corrected PPTX was intentionally committed and pushed after approval. A single approved native Slides import was attempted and rejected for insufficient Drive create/write scope, so native readback and rendering could not begin.
+
+## Approved external gate attempts
+
+The complete bounded record is `docs/qa/EXTERNAL_GATE_ATTEMPTS_2026-07-21.md`.
+
+- Google Drive contains no matching native presentation. The connector must be reauthorized with file-create/write scope before one safe retry.
+- Vercel contains no deployment. The stable project hostname returns `404`, and the repository is disconnected from the empty project.
+- The next recommended Preview-only route is a draft pull request at the verified branch commit. Creating that PR and reconnecting Git require fresh explicit approval.
+- A temporary Production bootstrap remains unapproved and must not be used as a workaround.
 
 ## Remaining gates and known limits
 
@@ -87,21 +99,21 @@ Evidence directory: `output/playwright/ecosystem-fieldwork-resilience-clean-0609
 - School Wi-Fi cold/cached loading, QR launch, and deployed network traffic remain unverified.
 - The 10-to-15-minute duration remains a classroom target. It requires anonymous first-attempt timing from a supervised student sample before it becomes an evidence-backed claim.
 - An independent answer-naive student interpretation check of the corrected walkthrough remains open. The local text, note, render, and leakage audits passed.
-- Native Google Slides import/readback, preview deployment, production deployment, classroom URL, and rollback verification remain approval-gated.
+- Native Google Slides import/readback is blocked on Drive connector reauthorization. A genuine Preview is blocked on a safe first-deployment trigger; production, classroom URL, and rollback verification remain separately approval-gated.
 - The requested Spark-only helper swarm could not be resumed because `gpt-5.3-codex-spark` was unavailable in the current helper tool. No Terra or Sol helper was substituted.
 
 ## Exact next recommended actions
 
-1. Have an answer-naive reviewer view the corrected walkthrough and confirm they can explain arrow direction but cannot state the mission web/roles or infer simultaneous observation.
-2. If preview approval is granted, create and verify a Vercel preview before any production promotion; repeat the network audit on that exact URL.
-3. Run the physical school-iPad and school-Wi-Fi matrix, followed by an anonymous 6-to-10-student timing pilot.
-4. If Drive write approval is granted, import the corrected PPTX once, keep sharing unchanged, and render/read back the native Slides deck.
+1. Use `docs/qa/ANSWER_NAIVE_WALKTHROUGH_CHECK.md` with an answer-naive reviewer and confirm they can explain arrow direction but cannot state the mission web/roles or infer simultaneous observation.
+2. If draft-PR approval is granted, create the PR at the verified branch commit, reconnect the bounded Vercel Git integration, and verify that the resulting deployment is truly Preview before running the deployed network audit.
+3. Use `docs/qa/CLASSROOM_PILOT_RECORD_TEMPLATE.md` for the physical school-iPad and school-Wi-Fi matrix, followed by an anonymous 6-to-10-student timing pilot.
+4. Reauthorize the Google Drive extension with file-create/write access, search the exact title, import the corrected PPTX at most once, keep sharing unchanged, and render/read back the native Slides deck.
 5. After separate production approval, verify the exact class URL, private Safari/QR access, and rollback posture.
 6. Invoke a renewed read-only final review only after the preview/device evidence, timing evidence, native Slides readback, and production evidence exist.
 
 ## Explicit boundaries
 
-- The approved branch commit/push is complete. Do not deploy, import to Drive, change sharing, promote production, or publish elsewhere without the corresponding separate approval.
+- The approved branch commit/push is complete. Do not create a pull request, reconnect deployment automation, retry the Drive import before reauthorization, change sharing, promote production, or publish elsewhere without the corresponding prerequisite or separate approval.
 - Do not include the superseded walkthrough draft automatically.
 - Do not publish `CODEX_START.md` without explicit approval.
 - Do not add identity, scores, analytics, student-work submission, Google Sheets, or a backend without a separate privacy/data-flow decision.
