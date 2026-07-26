@@ -63,40 +63,30 @@ Use this shape unless the next planning phase chooses a more specific layout:
   public/
     assets/
       animals/
+        fox/
         deer/
         wolf/
-        fox/
-        cow/
-        stag/
-      environment/
+      licenses/
   src/
-    app/
-      App.tsx
-      game.css
-    game/
-      createScene.ts
-      gameLoop.ts
-      input.ts
-      camera.ts
-    animals/
-      animalCatalog.ts
-      animalLoader.ts
-      animationController.ts
-      animalBehaviors.ts
-    habitat/
-      habitatZones.ts
-      foodWebData.ts
-      observationRules.ts
-    learning/
-      prompts.ts
-      evidenceLog.ts
-      scoring.ts
-      resultSchema.ts
-    ui/
-      Hud.tsx
+    App.tsx
+    components/
+      HabitatScene.tsx
       ObservationPanel.tsx
       FoodWebBuilder.tsx
       ResultsPanel.tsx
+    mission/
+      firstMission.ts
+      reducer.ts
+      evaluation.ts
+      validation.ts
+    scene/
+      SceneController.ts
+      habitat.ts
+      sceneConfig.ts
+    storage/
+      draftStorage.ts
+    test/
+      setup.ts
 ```
 
 ## Runtime Responsibilities
@@ -151,38 +141,51 @@ Student progress should be recordable as structured data:
 
 ```ts
 type ObservationRecord = {
-  animalId: string;
-  behavior: "moving" | "eating" | "resting" | "interacting";
-  habitatZone: string;
-  studentClaim: string;
-  timestampMs: number;
+  id: string;
+  vignetteId: string;
+  subjectId: string;
+  zoneId: string;
+  kind: "behavior" | "field-sign";
+  resourceId?: string;
+  studentNote?: string;
+  recordedAtMs: number;
 };
 
 type FieldworkResult = {
+  schemaVersion: 1;
   sessionId: string;
-  studentName?: string;
+  missionId: string;
+  status: "incomplete" | "needs-revision" | "mission-complete";
   observations: ObservationRecord[];
-  foodWebEdges: Array<{ fromId: string; toId: string; relationship: "eaten-by" | "energy-to" }>;
-  claimEvidenceReasoning: {
+  foodWebEdges: Array<{ fromId: string; toId: string }>;
+  roleAssignments: Record<string, string>;
+  cer: {
     claim: string;
-    evidence: string[];
+    evidenceObservationIds: string[];
     reasoning: string;
   };
+  revisionCount: number;
+  teacherReviewRequired: true;
 };
 ```
 
-## First Playable Slice
+Every food-web arrow has one meaning: energy moves from `fromId` to the consumer at `toId`. V1 stores no student identity and performs no network writes.
 
-Build only this first:
+## First Playable Milestones
 
-- One small habitat scene with three zones: meadow, forest edge, water edge
-- Three animals: deer, wolf, fox
-- Animals idle, walk, and eat using the imported animations
-- Student can select an animal and log one observation
-- Student can place at least two food-web arrows in a simple DOM builder
-- Student submits one claim using evidence from the observation log
+The technical vertical slice proves one deer can load, play `Idle`, `Walk`, and `Eating`, respond to a tap, and create one journal observation.
 
-The first slice is successful when the game teaches the observation-to-evidence workflow, even if the habitat is visually simple.
+The classroom MVP then expands that proven path to:
+
+- One small habitat scene with meadow, forest edge, and water edge stations
+- Three animated animals: deer, wolf, and fox
+- Four evidence records: three animal observations plus one field-sign observation
+- Four energy-transfer arrows: plants → deer, deer → wolf, plants → mouse, and mouse → fox
+- Five role-in-this-pathway labels
+- One CER response that cites two unlocked observations and can be revised
+- One anonymous, versioned result object with a teacher-review flag
+
+The classroom slice is successful when the 3D exploration causally unlocks the evidence used in the food web and CER. The HUD alone must not be able to complete the mission.
 
 ## Browser Verification
 
@@ -196,7 +199,9 @@ Every implementation pass should verify:
 - Animal selection works by click or tap
 - HUD text does not overlap the 3D scene controls
 - Observation panel remains readable on laptop and small tablet widths
-- Food-web builder is keyboard and mouse usable
+- Food-web builder is touch, keyboard, and mouse usable without precise dragging
+- Portrait and landscape layouts respect iPad safe areas
+- Asset or WebGL failure leaves an accessible evidence path
 
 ## Out Of Scope For First Build
 
