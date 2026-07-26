@@ -2,7 +2,7 @@
 
 ## Last updated and scope
 
-Updated July 22, 2026 for the clean, published readiness-remediation release candidate and the approved external-delivery attempts. This checkpoint covers the corrected learning interaction, answer-safe walkthrough, automated checks, clean commit-bound desktop Chrome evidence, failure paths, privacy observations, classroom documentation, and the failed-safe Vercel/Drive gate outcomes. It does not claim a Vercel preview or production deployment, native Google Slides delivery, physical iPad acceptance, school-network acceptance, or student timing validation.
+Updated July 26, 2026 for the final closeout of this Codex instance. This checkpoint covers the corrected learning interaction, answer-safe walkthrough, automated checks, clean commit-bound desktop Chrome evidence, failure paths, privacy observations, classroom documentation, published GitHub branch and draft PR, and the reverified Vercel/Drive gate outcomes. It does not claim a Vercel Preview or Production deployment, native Google Slides delivery, physical iPad acceptance, school-network acceptance, or student timing validation.
 
 ## Live Git and artifact posture
 
@@ -10,12 +10,23 @@ Updated July 22, 2026 for the clean, published readiness-remediation release can
 - Branch: `codex/ecosystem-fieldwork-readiness-fixes`
 - Runtime and corrected-walkthrough commit: `0609663269704cf3f05cdc0d75c907bb0a234604`
 - Published external-gate and pilot-documentation checkpoint before the draft-PR attempt: `deffad2b6405eaa4478b60eb959c68999450be2d`.
+- Published failed-PR-classification audit checkpoint before this handoff refresh: `05c53e3e62ebbf15751b7108eee4977147f878c5`.
 - Branch upstream: `origin/codex/ecosystem-fieldwork-readiness-fixes`.
 - Remote: `origin` is `https://github.com/keyuuur/biology-ecosystem-fieldwork.git`.
+- The July 26 closeout began with a clean worktree, no untracked files, no sensitive paths, and the local branch exactly synchronized with its upstream at `05c53e3` (`0` ahead / `0` behind). The final handoff commit becomes the live branch and PR head after publication; a new session must verify that live head instead of assuming this pre-handoff SHA is still current.
 - Commit `0609663` contains the complete runtime remediation, tests, tracked QA/walkthrough authorities, and deliberately versioned corrected PPTX. All clean browser runs below record that exact full SHA and an empty working-tree status.
 - The original `outputs/Ecosystem-Fieldwork-Student-Walkthrough.pptx` and cover remain preserved as locally excluded, quarantined drafts. They were not committed or pushed and must not be shown, imported, or published.
 - The corrected deliverable `outputs/Ecosystem-Fieldwork-Student-Walkthrough-Corrected.pptx` is tracked on the approved branch. Import approval was granted, but the connector rejected the single import attempt before creating a file. Sharing did not change.
-- Draft PR [#1](https://github.com/keyuuur/biology-ecosystem-fieldwork/pull/1) is open for code review. No accepted Vercel deployment, Drive file, sharing change, or production publication exists. An empty Vercel project remains after every Production-classified attempt was removed and its temporary Git connection was disconnected.
+- Live GitHub readback on July 26 confirmed draft PR [#1](https://github.com/keyuuur/biology-ecosystem-fieldwork/pull/1) is open, draft, and mergeable, targeting `main` from this branch. It had no active status checks. It was not merged or converted to ready-for-review.
+- There is no Apps Script or Clasp project in this repository: no `.clasp.json`, `appsscript.json`, `.gs`, or `.gsx` source exists. There is therefore no Apps Script target to push or update.
+- No accepted Vercel deployment, Drive file, sharing change, or Production publication exists. The Vercel project remains empty and disconnected from Git.
+
+## July 26 external-state re-verification
+
+- Vercel project readback reported `live: false`, `latestDeployment: null`, no domains, and zero deployments. The stable hostname `https://biology-ecosystem-fieldwork.vercel.app` returned HTTP `404`.
+- Google Drive exact-title search for **Ecosystem Fieldwork — Student Walkthrough** returned no result. The previously approved import was not retried because the connector still requires manual reauthorization with file-create/write scope.
+- GitHub draft PR #1 remains the only review surface. This closeout does not authorize merging it or treating its former green Vercel check as Preview evidence.
+- The ignored local `output/` evidence, quarantined superseded walkthrough draft, generated `dist/`, dependency directory, and local planning prompt remain outside publication by design.
 
 ## Current readiness state
 
@@ -35,9 +46,9 @@ The project is a **Clean Local Release Candidate — not Ready for Classroom**.
 
 ### Automated and build checks
 
-- `npm run lint`: passed.
-- `npm test -- --run`: passed, 11 test files and 58 tests.
-- `npm run build`: passed.
+- July 26 closeout rerun: `npm run lint` passed.
+- July 26 closeout rerun: `npm test -- --run` passed, 11 test files and 58 tests.
+- July 26 closeout rerun: `npm run build` passed.
 - `git diff --check`: passed.
 - Production output: main JavaScript `259.16 kB` raw / `78.72 kB` gzip; lazy habitat chunk `639.78 kB` raw / `163.06 kB` gzip.
 - The Vite warning budget was tightened from `700 kB` to `650 kB`, leaving a small guard band above the measured habitat chunk while physical-iPad performance remains open.
@@ -89,6 +100,7 @@ The complete bounded record is `docs/qa/EXTERNAL_GATE_ATTEMPTS_2026-07-21.md`.
 - Google Drive contains no matching native presentation. The connector must be reauthorized with file-create/write scope before one safe retry.
 - Vercel contains no deployment. The stable project hostname returns `404`, and the repository is disconnected from the empty project.
 - Draft PR [#1](https://github.com/keyuuur/biology-ecosystem-fieldwork/pull/1) remains open for review, but its Vercel check is not Preview evidence because Vercel classified the underlying deployment as Production and that deployment was removed.
+- This repository contains no Apps Script target, so `clasp push` or an Apps Script deployment is not part of project closeout.
 - A temporary Production bootstrap remains unapproved and must not be used as a workaround.
 
 ## Remaining gates and known limits
@@ -104,16 +116,18 @@ The complete bounded record is `docs/qa/EXTERNAL_GATE_ATTEMPTS_2026-07-21.md`.
 
 ## Exact next recommended actions
 
-1. Use `docs/qa/ANSWER_NAIVE_WALKTHROUGH_CHECK.md` with an answer-naive reviewer and confirm they can explain arrow direction but cannot state the mission web/roles or infer simultaneous observation.
-2. Do not repeat the failed Vercel triggers. Resolve the first-deployment classification through Vercel configuration/support, or obtain separate approval for an intentional Production bootstrap before any further deployment attempt.
-3. Use `docs/qa/CLASSROOM_PILOT_RECORD_TEMPLATE.md` for the physical school-iPad and school-Wi-Fi matrix, followed by an anonymous 6-to-10-student timing pilot.
-4. Reauthorize the Google Drive extension with file-create/write access, search the exact title, import the corrected PPTX at most once, keep sharing unchanged, and render/read back the native Slides deck.
-5. After separate production approval, verify the exact class URL, private Safari/QR access, and rollback posture.
-6. Invoke a renewed read-only final review only after the preview/device evidence, timing evidence, native Slides readback, and production evidence exist.
+1. Start the next Codex instance read-only: read `AGENTS.md`, `KEYUR_WORKFLOW.md`, `README.md`, `docs/handoffs/PROJECT_CONTEXT.md`, this file, `docs/qa/REMEDIATION_COMPLETION_MATRIX.md`, and `docs/qa/EXTERNAL_GATE_ATTEMPTS_2026-07-21.md`; then recheck branch, upstream, worktree, live PR head, and any external state relevant to the next request.
+2. Use `docs/qa/ANSWER_NAIVE_WALKTHROUGH_CHECK.md` with an answer-naive reviewer and confirm they can explain arrow direction but cannot state the mission web/roles or infer simultaneous observation.
+3. Do not repeat the failed Vercel triggers. Resolve the first-deployment classification through Vercel configuration/support, or obtain separate approval for an intentional Production bootstrap before any further deployment attempt.
+4. Use `docs/qa/CLASSROOM_PILOT_RECORD_TEMPLATE.md` for the physical school-iPad and school-Wi-Fi matrix, followed by an anonymous 6-to-10-student timing pilot.
+5. Reauthorize the Google Drive extension with file-create/write access, search the exact title, import the corrected PPTX at most once, keep sharing unchanged, and render/read back the native Slides deck.
+6. After separate Production approval, verify the exact class URL, private Safari/QR access, and rollback posture.
+7. Invoke a renewed read-only final review only after the Preview/device evidence, timing evidence, native Slides readback, and Production evidence exist.
 
 ## Explicit boundaries
 
-- The approved branch commit/push and draft PR are complete. Do not reconnect deployment automation, retry the Drive import before reauthorization, create a Production bootstrap, change sharing, promote production, or publish elsewhere without the corresponding prerequisite or separate approval.
+- This closeout authorizes the handoff/documentation GitHub publication only. Keep draft PR #1 open and draft; do not merge it or change its review state without a new request.
+- Do not reconnect deployment automation, retry the Drive import before reauthorization, create a Production bootstrap, change sharing, promote Production, create an Apps Script target, or publish elsewhere without the corresponding prerequisite or separate approval.
 - Do not include the superseded walkthrough draft automatically.
 - Do not publish `CODEX_START.md` without explicit approval.
 - Do not add identity, scores, analytics, student-work submission, Google Sheets, or a backend without a separate privacy/data-flow decision.

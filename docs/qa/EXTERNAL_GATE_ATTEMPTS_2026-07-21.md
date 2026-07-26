@@ -1,4 +1,4 @@
-# External Delivery Gate Attempts — July 21–22, 2026
+# External Delivery Gate Attempts and Reverification — July 21–26, 2026
 
 ## Scope and release boundary
 
@@ -7,7 +7,7 @@ Keyur approved two external actions for the clean Ecosystem Fieldwork release ca
 1. create and verify a Vercel **Preview** only, without a Production deployment; and
 2. import the corrected PPTX once as a native Google Slides presentation in the root of My Drive, with sharing unchanged.
 
-The source anchor for the initial attempts was branch `codex/ecosystem-fieldwork-readiness-fixes` at `79815e5b615a36996c9dd7eaac6db549dd835f5b`. The later approved draft-PR attempt used documentation checkpoint `deffad2b6405eaa4478b60eb959c68999450be2d`. The corrected presentation was `outputs/Ecosystem-Fieldwork-Student-Walkthrough-Corrected.pptx`, SHA-256 `6936ABE06042DE72DE18A3D284DD6F27C3F526E70B637DD028C37F251BF66394`.
+The source anchor for the initial attempts was branch `codex/ecosystem-fieldwork-readiness-fixes` at `79815e5b615a36996c9dd7eaac6db549dd835f5b`. The later approved draft-PR attempt used documentation checkpoint `deffad2b6405eaa4478b60eb959c68999450be2d`, and the failed-PR-classification audit was published at `05c53e3e62ebbf15751b7108eee4977147f878c5`. The corrected presentation was `outputs/Ecosystem-Fieldwork-Student-Walkthrough-Corrected.pptx`, SHA-256 `6936ABE06042DE72DE18A3D284DD6F27C3F526E70B637DD028C37F251BF66394`.
 
 ## Google Slides outcome
 
@@ -34,6 +34,14 @@ There is therefore no Preview URL, Production URL, class URL, deployed network a
 
 Safe resume condition: do not repeat the direct, dashboard, branch, or draft-PR triggers; all have now contradicted the Preview-only boundary. The remaining Vercel paths require either a provider configuration/support change that makes first deployment classification trustworthy, or separate explicit approval for an intentional Production bootstrap. The draft PR may remain open for code review, but its successful Vercel check is not accepted deployment evidence.
 
+## July 26 closeout re-verification
+
+- GitHub readback confirmed draft PR #1 remains open, draft, and mergeable against `main`; it was not merged or changed to ready-for-review.
+- Vercel project readback reported `live: false`, `latestDeployment: null`, no domains, and zero deployments. The stable project hostname returned HTTP `404`.
+- Google Drive exact-title search returned no native presentation named **Ecosystem Fieldwork — Student Walkthrough**. No import or sharing write was attempted.
+- Repository inspection found no Apps Script or Clasp manifest/source, so no Apps Script push target exists.
+- These checks changed no deployment, Drive file, sharing state, or classroom release posture.
+
 ## Current release interpretation
 
-These attempts do not close FR-07 or Phase 7/8. They prove that the approved delivery actions were attempted safely, that neither external artifact now exists, and that no unintended Production deployment or duplicate Drive deck remains.
+These attempts and the July 26 read-only re-verification do not close FR-07 or Phase 7/8. They prove that the approved delivery actions were attempted safely, that neither external artifact now exists, and that no unintended Production deployment or duplicate Drive deck remains.

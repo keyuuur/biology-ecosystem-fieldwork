@@ -2,7 +2,7 @@
 
 ## Project Purpose and Audience
 
-Ecosystem Fieldwork is an anonymous, 10-to-15-minute formative biology mission for 9th-grade students using school iPads. Students inspect habitat evidence, record raw observations, build an energy-flow food web, and prepare a claim-evidence-reasoning response for teacher review.
+Ecosystem Fieldwork is an anonymous formative biology mission for 9th-grade students using school iPads. It is designed for a provisional 10-to-15-minute classroom window; that duration remains a target until a supervised student pilot verifies it. Students inspect habitat evidence, record raw observations, build an energy-flow food web, and prepare a claim-evidence-reasoning response for teacher review.
 
 The first mission is a compressed Temperate Meadow Field Site with meadow, forest-edge, and water-edge stations. Its observations represent evidence gathered at different times; the scene is not a claim that every organism was feeding together in one small place.
 
@@ -19,6 +19,7 @@ The first mission is a compressed Temperate Meadow Field Site with meadow, fores
 ## Approved Architecture and Stack Decisions
 
 - Vite, React, React DOM, TypeScript, Three.js, ESLint, Vitest, React Testing Library, and jsdom only.
+- This is a standalone browser project. It has no Apps Script or Clasp source, manifest, or deployment target; do not invent an Apps Script push or backend integration without a separately approved architecture change.
 - React owns mission state, stage gates, journal records, food web, CER, evaluation, results, and browser-local persistence.
 - A disposable Three.js controller owns rendering, guided camera movement, raycasting, animal animations, resizing, and cleanup.
 - Mission content is data-driven in `src/mission/firstMission.ts`; UI components do not own the answer key.
@@ -40,6 +41,7 @@ The first mission is a compressed Temperate Meadow Field Site with meadow, fores
 - Let students choose the accessible field view while the 3D scene is loading; they do not have to wait for a fatal WebGL error.
 - Do not claim formal standards-code alignment; the reviewed curriculum materials did not contain a standards-code source.
 - Do not commit, push, deploy, publish, or add student-data collection without fresh, explicit approval.
+- Treat GitHub publication, pull-request merge, Vercel Preview/Production deployment, Google Drive import/sharing, and any future Apps Script integration as separate external actions with separate evidence and approval boundaries.
 - Preserve `CODEX_START.md` as a local planning prompt unless publication is separately approved.
 
 ## Important Design and Content Decisions
@@ -75,6 +77,8 @@ The first mission is a compressed Temperate Meadow Field Site with meadow, fores
 - Mission content and curriculum vocabulary: `src/mission/firstMission.ts`
 - Mission data contracts: `src/mission/types.ts`
 - Current implementation and verification posture: `docs/handoffs/CURRENT_STATUS.md`
+- Final-review closure ledger: `docs/qa/REMEDIATION_COMPLETION_MATRIX.md`
+- Vercel and Google Drive attempt record: `docs/qa/EXTERNAL_GATE_ATTEMPTS_2026-07-21.md`
 - Quaternius CC0 notice: `public/assets/licenses/quaternius-cc0.txt`
 
 ## Conditions for Reconsideration
